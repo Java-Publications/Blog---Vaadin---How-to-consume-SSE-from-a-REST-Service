@@ -1,5 +1,8 @@
 package com.svenruppert.flow;
 
+import com.svenruppert.flow.views.AboutView;
+import com.svenruppert.flow.views.YoutubeView;
+import com.svenruppert.flow.views.dashboard.DashboardView;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.html.H1;
@@ -13,6 +16,7 @@ import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 
 import static com.vaadin.flow.component.icon.VaadinIcon.*;
+
 
 public class MainLayout
     extends AppLayout {
@@ -51,11 +55,11 @@ public class MainLayout
 
   private SideNav getPrimaryNavigation() {
     SideNav sideNav = new SideNav();
-    sideNav.addItem(new SideNavItem("Dashboard", "/dashboard",
+    sideNav.addItem(new SideNavItem("Dashboard", "/" + DashboardView.ROUTE,
                                     DASHBOARD.create()),
-                    new SideNavItem("Youtube", "/youtube",
+                    new SideNavItem("Youtube", "/" + YoutubeView.ROUTE,
                                     CART.create()),
-                    new SideNavItem("About", "/about",
+                    new SideNavItem("About", "/" + AboutView.ROUTE,
                                     USER_HEART.create())
     );
     return sideNav;
